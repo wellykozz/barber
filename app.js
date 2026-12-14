@@ -113,6 +113,9 @@ const updateTime = () => {
 updateTime();
 setInterval(updateTime, 30000);
 
+// Форма записи
+const form = $('#booking');
+
 // Автоформат телефона: при вводе сам ставит «+», скобки и дефисы
 const phoneInput = form.querySelector('input[name="phone"]');
 const formatPhone = (raw) => {
@@ -129,9 +132,6 @@ const formatPhone = (raw) => {
 phoneInput.addEventListener('input', () => {
   phoneInput.value = formatPhone(phoneInput.value);
 });
-
-// Форма записи
-const form = $('#booking');
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const errorEl = $('#form-error');
