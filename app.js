@@ -45,7 +45,7 @@ const WORKS = [
 
 // Звёздные гости: фото из инстаграма. image — путь к фото, comment пустой — подписи нет
 const STARS = [
-  { image: 'images/stars/star1.jpg' },
+  { image: 'images/stars/star1.jpg',name: "", comment: "fdghd" },
   { image: 'images/stars/star2.jpg' },
   { image: 'images/stars/star3.jpg' },
 ];
