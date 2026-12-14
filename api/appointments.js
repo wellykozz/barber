@@ -33,7 +33,14 @@ module.exports = async function handler(req, res) {
     `• Услуга: ${escapeHtml(service)}`,
     `• Дата: ${dateLabel}`,
     `• Время: ${time || 'не указано'}`,
+    `• Telegram: ${tgLabel}`,
   ].join('\n');
+
+  const rawTg = typeof body.telegram === 'string' ? body.telegram.trim().replace(/^@/, '') : '';
+  if (rawTg && !/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(rawTg)) {
+    return res.status(400).json({ message: 'Некорректный username Telegram' });
+  }
+  const tgLabel = rawTg ? `@${rawTg}` : 'не указан';
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
