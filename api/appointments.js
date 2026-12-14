@@ -21,6 +21,8 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ message: 'Некорректный телефон' });
   }
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ message: 'Некорректная дата' });
+  const time = typeof body.time === 'string' ? body.time : '';
+  if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return res.status(400).json({ message: 'Некорректное время' });
 
   const dateLabel = date ? date.split('-').reverse().join('.') : 'не указана';
   const text = [
@@ -30,6 +32,7 @@ module.exports = async function handler(req, res) {
     `• Телефон: +${phone}`,
     `• Услуга: ${escapeHtml(service)}`,
     `• Дата: ${dateLabel}`,
+    `• Время: ${time || 'не указано'}`,
   ].join('\n');
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
