@@ -190,3 +190,6 @@ h2 { font-size: clamp(48px, 7vw, 96px); }
 }
 .booking input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; background: rgba(11,11,11,.08); }
 .booking input[type="date"]:invalid { color: #6b5a4a; }
+
+.booking .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 520px) { .booking .row-2 { grid-template-columns: 1fr; } }
