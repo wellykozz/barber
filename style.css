@@ -12,8 +12,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-body { margin: 0; background: var(--surface); color: var(--cream); font-family: var(--body); line-height: 1.6; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: hidden; }
+body { margin: 0; background: var(--surface); color: var(--cream); font-family: var(--body); line-height: 1.6; overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; margin: 0; line-height: .95; }
@@ -42,6 +42,7 @@ p { margin: 0; }
   transition: transform .2s, background .2s;
 }
 .btn:hover { transform: translateY(-1px); background: #f3b77f; }
+.btn .arrow svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .btn .arrow {
   display: inline-flex; align-items: center; justify-content: center;
   width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--peach); font-size: 15px;
@@ -86,7 +87,7 @@ h2 { font-size: clamp(48px, 7vw, 96px); }
 .service-list .tags { display: flex; gap: 8px; flex-wrap: wrap; }
 .service-list .tag { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 12px; text-transform: uppercase; color: var(--muted); }
 .service-list .name { font-family: var(--display); font-size: clamp(32px, 4vw, 56px); text-transform: uppercase; text-align: right; }
-.service-list .price { display: block; font-family: var(--body); font-size: 14px; color: var(--peach); text-align: right; letter-spacing: 0; text-transform: none; }
+.service-list .price { display: block; font-family: var(--body); font-size: 14px; color: var(--peach); text-align: right; letter-spacing: 0; text-transform: none; white-space: nowrap; }
 .service-list li:hover .name { color: var(--peach); }
 
 /* ===== О нас ===== */
@@ -99,8 +100,8 @@ h2 { font-size: clamp(48px, 7vw, 96px); }
 /* ===== Цены ===== */
 .pricing { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-top: 56px; }
 .price-item { background: var(--card); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
-.price-item h3 { font-size: 22px; min-height: 2.6em; display: flex; align-items: flex-start; }
-.price-item .amount { margin-top: auto; font-family: var(--display); font-size: 48px; line-height: 1; color: var(--peach); white-space: nowrap; }
+.price-item h3 { font-size: 26px; min-height: 2.4em; display: flex; align-items: flex-start; }
+.price-item .amount { margin-top: auto; font-family: var(--display); font-size: 34px; line-height: 1; color: var(--peach); white-space: nowrap; }
 .price-card { background: var(--card); border-radius: 18px; padding: 36px; }
 .price-card header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .price-card .amount { font-family: var(--display); font-size: 64px; line-height: 1; }
@@ -198,3 +199,19 @@ h2 { font-size: clamp(48px, 7vw, 96px); }
 .booking .btn { background: var(--ink); color: var(--cream); }
 .booking .btn .arrow { background: var(--peach); color: var(--ink); }
 .booking .btn:hover { background: #262626; }
+
+/* ===== Телефон: аккуратные размеры ===== */
+@media (max-width: 520px) {
+  h2 { font-size: 40px; }
+  .hero h1 { font-size: 64px; }
+  .service-list li { grid-template-columns: 36px 1fr auto; gap: 12px; padding: 20px 0; }
+  .service-list .tags { display: none; }
+  .service-list .num { grid-row: span 1; }
+  .service-list .name { font-size: 30px; text-align: left; grid-column: auto; }
+  .service-list li > div:last-child { display: flex; flex-direction: column; align-items: flex-end; }
+  .service-list .price { font-size: 15px; margin-top: 4px; }
+  .pricing { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .price-item { padding: 20px; }
+  .price-item h3 { font-size: 22px; }
+  .price-item .amount { font-size: 28px; }
+}
