@@ -88,7 +88,7 @@ $('#pricing-cards').innerHTML = PRICING.map((p) => `
   </article>`).join('');
 
 $('#map-link').href = SITE.yandexUrl;
-$('#map-link').innerHTML = `Открыть в Яндекс Картах <span class="arrow">↗</span>`;
+$('#map-link').innerHTML = `Открыть в Яндекс Картах <span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>`;
 
 $('#service-select').innerHTML =
   '<option value="">Нужна консультация</option>' +
@@ -131,6 +131,13 @@ const formatPhone = (raw) => {
 };
 phoneInput.addEventListener('input', () => {
   phoneInput.value = formatPhone(phoneInput.value);
+});
+
+// Telegram: символ «@» ставится сам при вводе
+const telegramInput = form.querySelector('input[name="telegram"]');
+telegramInput.addEventListener('input', () => {
+  const name = telegramInput.value.replace(/^@+/, '').trim();
+  telegramInput.value = name ? '@' + name : '';
 });
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
