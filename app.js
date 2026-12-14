@@ -30,6 +30,7 @@ const PRICING = [
   { title: 'Оформление бороды', amount: '20 BYN' },
   { title: 'Камуфляж бороды', amount: '15 BYN' },
   { title: 'Биозавивка', amount: '150 BYN' },
+  { title: 'Камуфляж седины', amount: 'от 35 BYN', mobileOnly: true },
   { title: 'Окрашивание волос', amount: 'от 85 BYN' },
 ];
 
@@ -82,7 +83,7 @@ $('#stats').innerHTML = STATS.map((s) => `
   </div>`).join('');
 
 $('#pricing-cards').innerHTML = PRICING.map((p) => `
-  <article class="price-item">
+  <article class="price-item${p.mobileOnly ? ' mobile-only' : ''}">
     <h3>${esc(p.title)}</h3>
     <div class="amount">${esc(p.amount)}</div>
   </article>`).join('');
