@@ -1,0 +1,143 @@
+/* ==========================================================
+   ВСЁ СОДЕРЖИМОЕ САЙТА — редактируйте только этот файл.
+   После сохранения обновите страницу (Ctrl+F5).
+   ========================================================== */
+
+const SITE = {
+  address: 'Брест, набережная Франциска Скорины, 8/1',
+  // Ссылка на карточку салона в Яндекс Картах (открывается по кнопке)
+  yandexUrl: 'https://yandex.by/maps/org/orobejko/83564849336/?ll=23.700797%2C52.084106&z=18.2',
+  hours: [
+    ['Понедельник — суббота', '09:00 — 21:00'],
+    ['Воскресенье', '10:00 — 18:00'],
+  ],
+  phone: '+7 (495) 000-00-00',
+  email: 'info@barber.example',
+};
+
+// Услуги: name — название, tags — метки, price — цена, desc — описание (в списке не показывается)
+const SERVICES = [
+  { name: 'Стрижка', tags: [], price: '40 BYN' },
+  { name: 'Стрижка бороды', tags: [], price: '20 BYN' },
+  { name: 'Камуфляж бороды', tags: [], price: '15 BYN' },
+  { name: 'Био завивка', tags: [], price: '150 BYN' },
+  { name: 'Окрашивание волос', tags: [], price: 'от 85 BYN' },
+];
+
+// Цены (белорусские рубли). title — название, amount — цена
+const PRICING = [
+  { title: 'Обычная стрижка', amount: '40 BYN' },
+  { title: 'Оформление бороды', amount: '20 BYN' },
+  { title: 'Камуфляж бороды', amount: '15 BYN' },
+  { title: 'Биозавивка', amount: '150 BYN' },
+  { title: 'Окрашивание волос', amount: 'от 85 BYN' },
+];
+
+// Статистика на странице «О нас» (демонстрационные цифры)
+const STATS = [
+  { value: '8', suffix: '', label: 'лет полного стажа' },
+  { value: '500', suffix: '+', label: 'довольных гостей' },
+  { value: '98', suffix: '%', label: 'возвращаются снова' },
+];
+
+
+// Работы: image — путь к фото (например 'images/works/1.jpg'), пока пусто — показывается заглушка.
+// comment — короткий отзыв клиента, name — имя клиента.
+const WORKS = [
+  { image: "images/works/work1.webp", name: "", comment: "Хожу больше года, до этого сменил большое количество специалистов и не мог найти золотой стандарт мастерства и комфорта. Именно в нем это и проявляется. Специалист, который слышит пожелания клиента и не боиться советовать что-то новое, чтобы сделать стрижку еще лучше, чем планировал. Приятный собеседник, час пролетает не глядя в комфортной и дружеской обстановке. Советую хоть раз посетить и узнать мастера в деле" },
+  { image: "images/works/work2.webp", name: "", comment: "Заглянул в Orobejko и в полном восторге! Атмосфера крутая, а мастер Ванёк просто топ — стрижка вышла на все 100%. Поговорили о всяком, время пролетело незаметно. Цены нормальные, так что рекомендую всем, кто ищет классный стайл! Вернусь обязательно!" },
+  { image: "images/works/work3.webp", name: "", comment: "Лучший барбер в городе. Стригусь у него уже много лет. Также сын ходит к нему. Найти хорошего барбера - это как найти хорошую жену, даже сложнее. Поэтому, если вы в поиске отличного мастера, смело можете обращаться к Ване! Человек знает свое дело!!! Настоятельно рекомендую!!!" },
+];
+
+/* ===================== ДАЛЕЕ НИЧЕГО МЕНЯТЬ НЕ НУЖНО ===================== */
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+$('#service-list').innerHTML = SERVICES.map((s, i) => `
+  <li>
+    <span class="num">${String(i + 1).padStart(2, '0')}</span>
+    <div class="tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div>
+      <span class="name">${esc(s.name)}</span>
+      ${s.price ? `<span class="price">${esc(s.price)}</span>` : ''}
+    </div>
+  </li>`).join('');
+
+$('#works-list').innerHTML = WORKS.map((w) => `
+  <figure class="work">
+    ${w.image
+      ? `<img src="${esc(w.image)}" alt="Работа мастера" loading="lazy" />`
+      : '<div class="work-placeholder">Фото работы</div>'}
+    <figcaption>
+      <p class="work-comment">«${esc(w.comment)}»</p>
+      ${w.name ? `<span class="work-name">${esc(w.name)}</span>` : ''}
+    </figcaption>
+  </figure>`).join('');
+
+$('#stats').innerHTML = STATS.map((s) => `
+  <div>
+    <div class="stat-value">${esc(s.value)}<span>${esc(s.suffix)}</span></div>
+    <div class="stat-label">${esc(s.label)}</div>
+  </div>`).join('');
+
+$('#pricing-cards').innerHTML = PRICING.map((p) => `
+  <article class="price-item">
+    <h3>${esc(p.title)}</h3>
+    <div class="amount">${esc(p.amount)}</div>
+  </article>`).join('');
+
+$('#map-link').href = SITE.yandexUrl;
+$('#map-link').innerHTML = `Открыть в Яндекс Картах <span class="arrow">↗</span>`;
+
+$('#service-select').innerHTML =
+  '<option value="">Нужна консультация</option>' +
+  SERVICES.map((s) => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+
+// Локальное время в шапке hero
+const updateTime = () => {
+  const t = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Minsk' }).format(new Date());
+  $('#local-time').textContent = `${t} БРЕСТ`;
+};
+updateTime();
+setInterval(updateTime, 30000);
+
+// Форма записи
+const form = $('#booking');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errorEl = $('#form-error');
+  const btn = $('#submit-btn');
+  errorEl.textContent = '';
+
+  const data = Object.fromEntries(new FormData(form));
+  const name = (data.name || '').trim();
+  const digits = (data.phone || '').replace(/\D/g, '');
+
+  if (name.length < 2) return (errorEl.textContent = 'Укажите имя — не меньше двух букв');
+  if (digits.length !== 11 || !['7', '8'].includes(digits[0])) return (errorEl.textContent = 'Введите телефон в формате +7 (999) 123-45-67');
+  if (!data.consent) return (errorEl.textContent = 'Подтвердите согласие, чтобы оставить заявку');
+
+  btn.disabled = true;
+  btn.firstChild.textContent = 'Отправляем… ';
+  try {
+    const res = await fetch('api/appointments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        phone: `+7${digits.slice(1)}`,
+        service: data.service || 'Консультация',
+        date: data.date || '',
+      }),
+    });
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || 'Ошибка сервера');
+    form.reset();
+    $('#form-done').hidden = false;
+  } catch (err) {
+    errorEl.textContent = `Не удалось отправить заявку. ${err.message}`;
+  } finally {
+    btn.disabled = false;
+    btn.firstChild.textContent = 'Оставить заявку ';
+  }
+});
