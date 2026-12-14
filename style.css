@@ -12,8 +12,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: hidden; }
-body { margin: 0; background: var(--surface); color: var(--cream); font-family: var(--body); line-height: 1.6; overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--surface); color: var(--cream); font-family: var(--body); line-height: 1.6; overflow-x: clip; touch-action: pan-y; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; margin: 0; line-height: .95; }
@@ -216,11 +216,16 @@ h2 { font-size: clamp(48px, 7vw, 96px); }
   .price-item .amount { font-size: 28px; }
 }
 
-/* Телефон: шапка и hero ближе друг к другу, строки заголовка не перекрывают друг друга */
+
+/* Карточка «Камуфляж седины»: скрыта везде, на телефоне показывается */
+.price-item.mobile-only { display: none; }
+
+/* Телефон: отступ сверху, строки заголовка hero, карточка */
 @media (max-width: 520px) {
   .hero { padding: 24px 18px 40px; }
-  .hero h1 { line-height: 1.02; letter-spacing: .01em; }
+  .hero h1 { line-height: .96; letter-spacing: .01em; }
   .price-item.mobile-only { display: flex; }
 }
-/* Карточка только для телефона */
-.price-item.mobile-only { display: none; }
+
+/* Отступ между «ДЕРЖИТ» и «ФОРМУ» */
+.hero h1 span { margin-right: .14em; }
