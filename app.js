@@ -113,6 +113,23 @@ const updateTime = () => {
 updateTime();
 setInterval(updateTime, 30000);
 
+// Автоформат телефона: при вводе сам ставит «+», скобки и дефисы
+const phoneInput = form.querySelector('input[name="phone"]');
+const formatPhone = (raw) => {
+  const d = raw.replace(/\D/g, '').slice(0, 12);
+  if (!d) return '';
+  let out = '+' + d.slice(0, 3);
+  if (d.length > 3) out += ' (' + d.slice(3, 5);
+  if (d.length >= 5) out += ')';
+  if (d.length > 5) out += ' ' + d.slice(5, 8);
+  if (d.length > 8) out += '-' + d.slice(8, 10);
+  if (d.length > 10) out += '-' + d.slice(10, 12);
+  return out;
+};
+phoneInput.addEventListener('input', () => {
+  phoneInput.value = formatPhone(phoneInput.value);
+});
+
 // Форма записи
 const form = $('#booking');
 form.addEventListener('submit', async (e) => {
@@ -141,6 +158,7 @@ form.addEventListener('submit', async (e) => {
         service: data.service || 'Консультация',
         date: data.date || '',
         time: data.time || '',
+        telegram: (data.telegram || '').trim(),
       }),
     });
     if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || 'Ошибка сервера');
