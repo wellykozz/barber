@@ -24,6 +24,12 @@ module.exports = async function handler(req, res) {
   const time = typeof body.time === 'string' ? body.time : '';
   if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return res.status(400).json({ message: 'Некорректное время' });
 
+  const rawTg = typeof body.telegram === 'string' ? body.telegram.trim().replace(/^@/, '') : '';
+  if (rawTg && !/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(rawTg)) {
+    return res.status(400).json({ message: 'Некорректный username Telegram' });
+  }
+  const tgLabel = rawTg ? `@${rawTg}` : 'не указан';
+
   const dateLabel = date ? date.split('-').reverse().join('.') : 'не указана';
   const text = [
     '🪒 <b>Новая заявка</b>',
@@ -35,12 +41,6 @@ module.exports = async function handler(req, res) {
     `• Время: ${time || 'не указано'}`,
     `• Telegram: ${tgLabel}`,
   ].join('\n');
-
-  const rawTg = typeof body.telegram === 'string' ? body.telegram.trim().replace(/^@/, '') : '';
-  if (rawTg && !/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(rawTg)) {
-    return res.status(400).json({ message: 'Некорректный username Telegram' });
-  }
-  const tgLabel = rawTg ? `@${rawTg}` : 'не указан';
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
