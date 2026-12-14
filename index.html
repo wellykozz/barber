@@ -1,108 +1,155 @@
-<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>БАРБЕР</title>
-  <meta name="description" content="БАРБЕР — мужская парикмахерская. Стрижки, борода, бритьё, укладка и окрашивание." />
-  <meta name="theme-color" content="#0b0b0b" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header class="topbar">
-    <a href="#top" class="logo">БАР<span>БЕР</span></a>
-    <nav class="nav" aria-label="Основная навигация">
-      <a href="#services">Услуги</a>
-      <a href="#works">Работы</a>
-      <a href="#about">О нас</a>
-      <a href="#pricing">Цены</a>
-      <a href="#contact">Контакты</a>
-    </nav>
-    <a href="#contact" class="btn btn-small">Записаться <span class="arrow">↗</span></a>
-  </header>
+/* ==========================================================
+   ВСЁ СОДЕРЖИМОЕ САЙТА — редактируйте только этот файл.
+   После сохранения обновите страницу (Ctrl+F5).
+   ========================================================== */
 
-  <main id="top">
-    <section class="hero">
-      <p class="eyebrow">/ Мужская парикмахерская</p>
-      <h1>СТРИЖКА,<br />КОТОРАЯ <span>ДЕРЖИТ</span> ФОРМУ</h1>
-      <div class="hero-bottom">
-        <p class="hero-text">Точные стрижки, уход за бородой и бритьё опасной бритвой.</p>
-        <p class="hero-time" id="local-time">— ЛОКАЛЬНОЕ ВРЕМЯ</p>
-        <a href="#contact" class="btn">Записаться <span class="arrow">↗</span></a>
-      </div>
-    </section>
+const SITE = {
+  address: 'Брест, набережная Франциска Скорины, 8/1',
+  // Ссылка на карточку салона в Яндекс Картах (открывается по кнопке)
+  yandexUrl: 'https://yandex.by/maps/org/orobejko/83564849336/?ll=23.700797%2C52.084106&z=18.2',
+  hours: [
+    ['Понедельник — суббота', '09:00 — 21:00'],
+    ['Воскресенье', '10:00 — 18:00'],
+  ],
+  phone: '+7 (495) 000-00-00',
+  email: 'info@barber.example',
+};
 
-    <section id="services" class="section">
-      <p class="label"><span class="dot"></span>Услуги</p>
-      <h2>ТОЧНЫЙ СЕРВИС<br /><span class="muted">ДЛЯ ВАШЕГО ОБРАЗА</span></h2>
-      <ol class="service-list" id="service-list"></ol>
-    </section>
+// Услуги: name — название, tags — метки, price — цена, desc — описание (в списке не показывается)
+const SERVICES = [
+  { name: 'Стрижка', tags: [], price: '40 BYN' },
+  { name: 'Стрижка бороды', tags: [], price: '20 BYN' },
+  { name: 'Камуфляж бороды', tags: [], price: '15 BYN' },
+  { name: 'Био завивка', tags: [], price: '150 BYN' },
+  { name: 'Окрашивание волос', tags: [], price: 'от 85 BYN' },
+];
 
-    <section id="works" class="section">
-      <p class="label"><span class="dot"></span>Работы</p>
-      <h2>РЕЗУЛЬТАТЫ<br /><span class="muted">НАШИХ ГОСТЕЙ</span></h2>
-      <div class="works" id="works-list"></div>
-    </section>
+// Цены (белорусские рубли). title — название, amount — цена
+const PRICING = [
+  { title: 'Обычная стрижка', amount: '40 BYN' },
+  { title: 'Оформление бороды', amount: '20 BYN' },
+  { title: 'Камуфляж бороды', amount: '15 BYN' },
+  { title: 'Биозавивка', amount: '150 BYN' },
+  { title: 'Окрашивание волос', amount: 'от 85 BYN' },
+];
 
-    <section id="about" class="section about">
-      <p class="label"><span class="dot"></span>О нас</p>
-      <h2>БОЛЬШЕ, ЧЕМ<br />ПРОСТО <span class="peach">ПАРИКМАХЕРСКАЯ</span></h2>
-      <p class="lead">Мы работаем с 2018 года. Каждый гость получает стрижку по своей форме головы и образ, который можно повторить дома.</p>
-      <div class="stats" id="stats"></div>
-    </section>
+// Статистика на странице «О нас» (демонстрационные цифры)
+const STATS = [
+  { value: '8', suffix: '', label: 'лет полного стажа' },
+  { value: '500', suffix: '+', label: 'довольных гостей' },
+  { value: '98', suffix: '%', label: 'возвращаются снова' },
+];
 
-    <section id="pricing" class="section">
-      <p class="label"><span class="dot"></span>Цены</p>
-      <h2>ВЫГЛЯДИТЕ ОСТРО<br /><span class="muted">БЕЗ ЛИШНИХ ВОПРОСОВ</span></h2>
-      <div class="pricing" id="pricing-cards"></div>
-      <p class="fine">Цены указаны в белорусских рублях (BYN).</p>
-    </section>
 
-    <section id="contact" class="section contact">
-      <div class="contact-info">
-        <p class="label"><span class="dot"></span>Контакты</p>
-        <h2>ВАШ СЛЕДУЮЩИЙ<br />ВИЗИТ НАЧНЁТСЯ ЗДЕСЬ</h2>
-        <div class="map-wrap">
-          <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3Ad32f07e01cbcc974d1799bbcc86b59545b61c166d4a9269cd0b701e6d4c9d1c9&amp;width=500&amp;height=400&amp;lang=ru_RU&amp;scroll=true"></script>
-        </div>
-        <a id="map-link" class="btn btn-small map-link" href="#" target="_blank" rel="noopener">Открыть в Яндекс Картах <span class="arrow">↗</span></a>
-      </div>
+// Работы: image — путь к фото (например 'images/works/1.jpg'), пока пусто — показывается заглушка.
+// comment — короткий отзыв клиента, name — имя клиента.
+const WORKS = [
+  { image: "images/works/work1.webp", name: "", comment: "Хожу больше года, до этого сменил большое количество специалистов и не мог найти золотой стандарт мастерства и комфорта. Именно в нем это и проявляется. Специалист, который слышит пожелания клиента и не боиться советовать что-то новое, чтобы сделать стрижку еще лучше, чем планировал. Приятный собеседник, час пролетает не глядя в комфортной и дружеской обстановке. Советую хоть раз посетить и узнать мастера в деле" },
+  { image: "images/works/work2.webp", name: "", comment: "Заглянул в Orobejko и в полном восторге! Атмосфера крутая, а мастер Ванёк просто топ — стрижка вышла на все 100%. Поговорили о всяком, время пролетело незаметно. Цены нормальные, так что рекомендую всем, кто ищет классный стайл! Вернусь обязательно!" },
+  { image: "images/works/work3.webp", name: "", comment: "Лучший барбер в городе. Стригусь у него уже много лет. Также сын ходит к нему. Найти хорошего барбера - это как найти хорошую жену, даже сложнее. Поэтому, если вы в поиске отличного мастера, смело можете обращаться к Ване! Человек знает свое дело!!! Настоятельно рекомендую!!!" },
+];
 
-      <form id="booking" class="booking" novalidate>
-        <h3>Записаться на стрижку</h3>
-        <label>Ваше имя
-          <input name="name" autocomplete="given-name" placeholder="Как к вам обращаться" maxlength="80" required />
-        </label>
-        <label>Телефон
-          <input name="phone" type="tel" autocomplete="tel" placeholder="+375 (29) 123-45-67" maxlength="25" required />
-        </label>
-        <label>Что вас интересует
-          <select name="service" id="service-select"></select>
-        </label>
-        <label>Удобная дата <span class="optional">· необязательно</span>
-          <input name="date" type="date" />
-        </label>
-        <label class="consent">
-          <input name="consent" type="checkbox" />
-          <span>Согласен на обработку имени и телефона для связи по заявке</span>
-        </label>
-        <p class="form-error" id="form-error" role="alert"></p>
-        <button type="submit" class="btn btn-block" id="submit-btn">Оставить заявку <span class="arrow">↗</span></button>
-        <p class="form-done" id="form-done" hidden>Заявка отправлена. Мы свяжемся с вами, чтобы подтвердить время.</p>
-      </form>
-    </section>
-  </main>
+/* ===================== ДАЛЕЕ НИЧЕГО МЕНЯТЬ НЕ НУЖНО ===================== */
 
-  <footer class="footer">
-    <span class="logo">БАР<span>БЕР</span></span>
-    <span class="fine">Брест, набережная Франциска Скорины, 8/1</span>
-    <a href="#top">Наверх ↑</a>
-  </footer>
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  <script src="app.js"></script>
-</body>
-</html>
+$('#service-list').innerHTML = SERVICES.map((s, i) => `
+  <li>
+    <span class="num">${String(i + 1).padStart(2, '0')}</span>
+    <div class="tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div>
+      <span class="name">${esc(s.name)}</span>
+      ${s.price ? `<span class="price">${esc(s.price)}</span>` : ''}
+    </div>
+  </li>`).join('');
+
+$('#works-list').innerHTML = WORKS.map((w) => `
+  <figure class="work">
+    ${w.image
+      ? `<img src="${esc(w.image)}" alt="Работа мастера" loading="lazy" />`
+      : '<div class="work-placeholder">Фото работы</div>'}
+    <figcaption>
+      <p class="work-comment">«${esc(w.comment)}»</p>
+      ${w.name ? `<span class="work-name">${esc(w.name)}</span>` : ''}
+    </figcaption>
+  </figure>`).join('');
+
+$('#stats').innerHTML = STATS.map((s) => `
+  <div>
+    <div class="stat-value">${esc(s.value)}<span>${esc(s.suffix)}</span></div>
+    <div class="stat-label">${esc(s.label)}</div>
+  </div>`).join('');
+
+$('#pricing-cards').innerHTML = PRICING.map((p) => `
+  <article class="price-item">
+    <h3>${esc(p.title)}</h3>
+    <div class="amount">${esc(p.amount)}</div>
+  </article>`).join('');
+
+$('#map-link').href = SITE.yandexUrl;
+$('#map-link').innerHTML = `Открыть в Яндекс Картах <span class="arrow">↗</span>`;
+
+$('#service-select').innerHTML =
+  '<option value="">Нужна консультация</option>' +
+  SERVICES.map((s) => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+
+// Варианты времени для записи: с 09:00 до 19:30, шаг 30 минут (работаем до 20:00)
+const TIME_SLOTS = [];
+for (let m = 9 * 60; m <= 19 * 60 + 30; m += 30) {
+  const hh = String(Math.floor(m / 60)).padStart(2, '0');
+  const mm = String(m % 60).padStart(2, '0');
+  TIME_SLOTS.push(`${hh}:${mm}`);
+}
+$('#time-select').innerHTML =
+  '<option value="">Любое время</option>' +
+  TIME_SLOTS.map((t) => `<option value="${t}">${t}</option>`).join('');
+
+// Локальное время в шапке hero
+const updateTime = () => {
+  const t = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Minsk' }).format(new Date());
+  $('#local-time').textContent = `${t} БРЕСТ`;
+};
+updateTime();
+setInterval(updateTime, 30000);
+
+// Форма записи
+const form = $('#booking');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errorEl = $('#form-error');
+  const btn = $('#submit-btn');
+  errorEl.textContent = '';
+
+  const data = Object.fromEntries(new FormData(form));
+  const name = (data.name || '').trim();
+  const digits = (data.phone || '').replace(/\D/g, '');
+
+  if (name.length < 2) return (errorEl.textContent = 'Укажите имя — не меньше двух букв');
+  if (digits.length !== 12 || !digits.startsWith('375')) return (errorEl.textContent = 'Введите телефон в формате +375 (29) 123-45-67');
+  if (!data.consent) return (errorEl.textContent = 'Подтвердите согласие, чтобы оставить заявку');
+
+  btn.disabled = true;
+  btn.firstChild.textContent = 'Отправляем… ';
+  try {
+    const res = await fetch('api/appointments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        phone: `+${digits}`,
+        service: data.service || 'Консультация',
+        date: data.date || '',
+        time: data.time || '',
+      }),
+    });
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || 'Ошибка сервера');
+    form.reset();
+    $('#form-done').hidden = false;
+  } catch (err) {
+    errorEl.textContent = `Не удалось отправить заявку. ${err.message}`;
+  } finally {
+    btn.disabled = false;
+    btn.firstChild.textContent = 'Оставить заявку ';
+  }
+});
