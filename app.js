@@ -115,7 +115,7 @@ form.addEventListener('submit', async (e) => {
   const digits = (data.phone || '').replace(/\D/g, '');
 
   if (name.length < 2) return (errorEl.textContent = 'Укажите имя — не меньше двух букв');
-  if (digits.length !== 11 || !['7', '8'].includes(digits[0])) return (errorEl.textContent = 'Введите телефон в формате +7 (999) 123-45-67');
+  if (digits.length !== 12 || !digits.startsWith('375')) return (errorEl.textContent = 'Введите телефон в формате +375 (29) 123-45-67');
   if (!data.consent) return (errorEl.textContent = 'Подтвердите согласие, чтобы оставить заявку');
 
   btn.disabled = true;
@@ -126,7 +126,7 @@ form.addEventListener('submit', async (e) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name,
-        phone: `+7${digits.slice(1)}`,
+        phone: `+${digits}`,
         service: data.service || 'Консультация',
         date: data.date || '',
       }),
