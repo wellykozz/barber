@@ -94,6 +94,17 @@ $('#service-select').innerHTML =
   '<option value="">Нужна консультация</option>' +
   SERVICES.map((s) => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
 
+// Варианты времени для записи: с 09:00 до 19:30, шаг 30 минут (работаем до 20:00)
+const TIME_SLOTS = [];
+for (let m = 9 * 60; m <= 19 * 60 + 30; m += 30) {
+  const hh = String(Math.floor(m / 60)).padStart(2, '0');
+  const mm = String(m % 60).padStart(2, '0');
+  TIME_SLOTS.push(`${hh}:${mm}`);
+}
+$('#time-select').innerHTML =
+  '<option value="">Любое время</option>' +
+  TIME_SLOTS.map((t) => `<option value="${t}">${t}</option>`).join('');
+
 // Локальное время в шапке hero
 const updateTime = () => {
   const t = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Minsk' }).format(new Date());
@@ -129,6 +140,7 @@ form.addEventListener('submit', async (e) => {
         phone: `+${digits}`,
         service: data.service || 'Консультация',
         date: data.date || '',
+        time: data.time || '',
       }),
     });
     if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || 'Ошибка сервера');
