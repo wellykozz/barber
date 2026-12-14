@@ -17,7 +17,7 @@ const SITE = {
 
 // Услуги: name — название, tags — метки, price — цена, desc — описание (в списке не показывается)
 const SERVICES = [
-  { name: 'Стрижка', tags: [], price: '40 BYN' },
+  { name: 'Стрижка', tags: [], price: '45 BYN' },
   { name: 'Стрижка бороды', tags: [], price: '20 BYN' },
   { name: 'Камуфляж бороды', tags: [], price: '15 BYN' },
   { name: 'Био завивка', tags: [], price: '150 BYN' },
@@ -26,7 +26,7 @@ const SERVICES = [
 
 // Цены (белорусские рубли). title — название, amount — цена
 const PRICING = [
-  { title: 'Обычная стрижка', amount: '40 BYN' },
+  { title: 'Обычная стрижка', amount: '45 BYN' },
   { title: 'Оформление бороды', amount: '20 BYN' },
   { title: 'Камуфляж бороды', amount: '15 BYN' },
   { title: 'Биозавивка', amount: '150 BYN' },
