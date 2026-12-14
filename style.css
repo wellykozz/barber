@@ -193,3 +193,8 @@ h2 { font-size: clamp(48px, 7vw, 96px); }
 
 .booking .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 520px) { .booking .row-2 { grid-template-columns: 1fr; } }
+
+/* Кнопка формы записи: видна сразу, не сливается с персиковым фоном */
+.booking .btn { background: var(--ink); color: var(--cream); }
+.booking .btn .arrow { background: var(--peach); color: var(--ink); }
+.booking .btn:hover { background: #262626; }
